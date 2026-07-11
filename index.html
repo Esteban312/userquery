@@ -4,23 +4,55 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search any GitHub username and explore their public profile: avatar, bio, followers, repositories and more.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <title>User Query</title>
+    <title>GitHub Profile Explorer</title>
 </head>
 <body>
-    <div class="container-1">
-        <h1>Github User Query  <img src="GitHub-Mark-64px.png" alt="github-logo"> </h1>
-             
-        <div id="cont" class="container-2">
-            <input id="txtUser" type="text" placeholder="Type here the User name">
-            <button id="btnView" onclick="showMeData()">View User Data</button>
-        </div>
-        
-        <div id="txtP">Hello! welcome to the github user data viewer, in order to use this app, please type the username of the github you want to see the data</div>
+    <div class="app">
+        <header class="app__header">
+            <div class="brand">
+                <img class="brand__logo" src="GitHub-Mark-64px.png" alt="" aria-hidden="true">
+                <div class="brand__text">
+                    <h1 class="brand__title">Profile Explorer</h1>
+                    <p class="brand__subtitle">Search any GitHub user and preview their public profile.</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="app__main">
+            <form id="searchForm" class="search" role="search" aria-label="Search GitHub users">
+                <label class="sr-only" for="txtUser">GitHub username</label>
+                <div class="search__field">
+                    <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+                        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                    <input id="txtUser" name="username" type="text" autocomplete="off" spellcheck="false"
+                        placeholder="Enter a GitHub username" aria-describedby="statusMessage">
+                </div>
+                <button id="btnView" type="submit" class="btn">
+                    <span class="btn__label">Search</span>
+                </button>
+            </form>
+
+            <p id="statusMessage" class="status status--hint" role="status" aria-live="polite">
+                Try a username like <button type="button" class="status__example" data-example="vercel">vercel</button>
+                or <button type="button" class="status__example" data-example="torvalds">torvalds</button>.
+            </p>
+
+            <section id="result" class="result" aria-live="polite"></section>
+        </main>
+
+        <footer class="app__footer">
+            <p>Built by <a href="https://esteban312.github.io" target="_blank" rel="noopener noreferrer">Esteban Quinteros</a></p>
+        </footer>
     </div>
-    <footer>
-        <p>App made by <a href="https://esteban312.github.io">Esteban Quinteros</a></p>
-    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

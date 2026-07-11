@@ -1,131 +1,473 @@
-*{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: rgb(165, 165, 165);
-    
-}
-.container-1{
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+    --bg: #0a0a0a;
+    --surface: #111113;
+    --surface-2: #17171a;
+    --border: #262629;
+    --border-strong: #3a3a3f;
+    --text: #ededed;
+    --text-muted: #a1a1a6;
+    --text-faint: #6e6e73;
+    --accent: #3b82f6;
+    --accent-hover: #2f6fe0;
+    --danger: #f87171;
 
-}
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
 
-.container-2{
-    background-color: rgb(101, 99, 112);
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 2px 2px 3px black;
-}
-input, button{
-    background-color: rgb(231, 231, 231);
-}
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
 
-#userHead{
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-right: 20px;
-}
-#userAvatar{
-    height: 15vw;
-    border-radius: 100px;
-    box-shadow: 1px 1px 4px;
-}
-div #txtP{
-    margin-top:20px;
-}
-#userTitle{
-    color: rgb(8, 8, 8);
-    text-align: center;
-    font-size: 2rem;
-    font-family:monospace;
-    background-color: rgb(101, 99, 112);
-    border-radius: 10px;
-    margin-top: 0px;
-    padding: 5px;
-    box-shadow: 1px 1px 4px;
-}
-.tTitle{
-    font-weight: bolder;
-}
-td{
-    padding: 8px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+
+    --maxw: 720px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-#theData{
-    display: flex;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-#tableMobile{
-    display: none;
+
+html {
+    background-color: var(--bg);
 }
-footer{
-    display: flex;
-    justify-content: center;
-    font-size: 3px;
-    align-self: flex-end;
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
 }
-footer a{
+
+a {
+    color: var(--accent);
     text-decoration: none;
-    color: rgb(74, 74, 182);
+    transition: color 0.15s ease;
 }
 
-@media (max-width: 600px){
-    *{
-        margin: 0px;
-        padding: 0px;
-        background-color: rgb(241, 238, 238);
+a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-6) var(--space-4);
+    gap: var(--space-6);
+}
+
+.app__header,
+.app__main {
+    width: 100%;
+    max-width: var(--maxw);
+}
+
+.app__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* ==========================================================================
+   Brand / header
+   ========================================================================== */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+}
+
+.brand__logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.brand__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.brand__subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Search
+   ========================================================================== */
+.search {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.search__field {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+}
+
+.search__icon {
+    position: absolute;
+    left: var(--space-3);
+    color: var(--text-faint);
+    pointer-events: none;
+}
+
+.search__field input {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4) var(--space-3) 40px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search__field input::placeholder {
+    color: var(--text-faint);
+}
+
+.search__field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.btn {
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--accent);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-5);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Status / messages
+   ========================================================================== */
+.status {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.status--error {
+    color: var(--danger);
+}
+
+.status__example {
+    font: inherit;
+    color: var(--accent);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.status__example:hover {
+    color: var(--accent-hover);
+}
+
+/* ==========================================================================
+   Result card
+   ========================================================================== */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    animation: card-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
     }
-    main{
-        display: flex;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-    h1{
-        font-size: 26px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.profile__avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.profile__name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.profile__login {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.profile__login a {
+    color: var(--text-muted);
+}
+
+.profile__login a:hover {
+    color: var(--accent);
+}
+
+.bio {
+    color: var(--text);
+    font-size: 0.98rem;
+    text-wrap: pretty;
+}
+
+/* Stats grid */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+}
+
+.stat {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    text-align: center;
+}
+
+.stat__value {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.stat__label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Detail list */
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-5);
+}
+
+.detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.detail__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.detail__value {
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.detail__value--muted {
+    color: var(--text-faint);
+}
+
+/* Skeleton loading */
+.skeleton {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.skeleton__avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.skeleton__lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.skeleton__line {
+    height: 14px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.skeleton__line--short {
+    width: 40%;
+}
+
+.shimmer {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 37%, var(--surface-2) 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.app__footer {
+    width: 100%;
+    max-width: var(--maxw);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-5);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 560px) {
+    .app {
+        padding: var(--space-4) var(--space-4) var(--space-5);
     }
-    img{
-        height: 30px;
+
+    .brand__title {
+        font-size: 1.3rem;
     }
-    .container-2{
-        display: flex;
-        background-color: rgb(226, 221, 255)
-    }
-    .container-2 input, button{
-        padding: 5px;
-        margin-bottom: 7px;
-    }
-    
-    #theData{
-        display: flex;
+
+    .search {
         flex-direction: column;
     }
-    #userAvatar{
-        height: 50vw;
-        border-radius: 100px;
-        box-shadow: 1px 1px 4px;
+
+    .btn {
+        width: 100%;
     }
-    #userTitle{
-        color: rgb(8, 8, 8);
+
+    .profile {
+        flex-direction: column;
         text-align: center;
-        font-size: 2rem;
-        font-family:monospace;
-        background-color: rgb(215, 210, 245);
-        border-radius: 10px;
-        margin: 0px 0px 15px 0px;
+        gap: var(--space-4);
     }
-    #tableDesk{
-        display: none;
+
+    .stats {
+        gap: var(--space-2);
     }
-    #tableMobile{
-        display:block;
+
+    .stat {
+        padding: var(--space-3);
     }
-    td{
-        display: flex;
+
+    .details {
+        grid-template-columns: 1fr;
     }
-    footer{
-        font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
     }
-    
 }
